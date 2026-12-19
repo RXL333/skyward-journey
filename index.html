@@ -3,14 +3,93 @@
   <head>
     <link rel="icon" href="data:," />
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <script>
+      // Choose a layout before CSS, preload and WebGL initialization. Rotation only changes layout.
+      (() => {
+        const touchFirst = matchMedia('(pointer: coarse) and (hover: none)').matches;
+        const handheld =
+          navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const ipad = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+        document.documentElement.dataset.device = handheld || ipad || touchFirst ? 'mobile' : 'desktop';
+      })();
+    </script>
     <title>云上漫游 · 云游桂林</title>
-    <script type="module" crossorigin src="./assets/index-U2IiNvvL.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-core-BA7Jpa49.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-webgl-DCsKPXzn.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-35iT-uAq.css">
-  </head>
+    <style>#boarding{z-index:1000;text-align:center;color:#234e4c;background:radial-gradient(circle at 64% 55%,#fff7cd 0 5vmin,#0000 calc(5vmin + 1px)),linear-gradient(#97cbd8,#f3f1d9 43%,#ffdfac 68%);font:14px Microsoft YaHei,sans-serif;transition:opacity .32s;position:fixed;inset:0;overflow:hidden}#boarding svg{fill:none;stroke:none;width:100%;height:auto}#boarding .valley{width:max(100%,95vh);height:65%;fill:inherit;position:absolute;bottom:0;left:50%;transform:translate(-50%)}#boarding .departure{width:min(72vw,368px);position:absolute;top:29%;left:50%;transform:translate(-50%,-50%)}#boarding .kicker{letter-spacing:4px;font:600 10px Georgia,serif}#boarding .title{letter-spacing:.21em;text-indent:.21em;margin:14px 0 46px;font:600 clamp(36px,6vmin,66px) STSong,SimSun,serif}#route{background:#27504c30;border-radius:8px;height:5px;box-shadow:0 1px #fffb}#distance{border-radius:inherit;background:#286963;width:0%;height:100%;transition:width .25s ease-out;position:relative}#boarding #distance svg{filter:drop-shadow(0 2px 2px #71593833);width:34px;animation:2.6s ease-in-out infinite glide;position:absolute;bottom:2px;right:-16px}#boarding .caption{letter-spacing:.1em;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;display:flex}#percent{letter-spacing:0;font:italic 18px Georgia,serif}#boarding.done{opacity:0;pointer-events:none}#retry{margin-top:12px}@keyframes glide{50%{transform:translateY(-5px)rotate(-6deg)}}@media (height<=540px){#boarding .title{margin:6px 0 26px;font-size:29px}#boarding .departure{top:31%}#boarding .valley{height:58%}#boarding .caption{margin-top:7px}}@media (prefers-reduced-motion:reduce){#boarding #distance svg{animation:none}#boarding,#distance{transition:none}}</style>
+    <script type="module" crossorigin src="./assets/index-BTKU4ylS.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-CPg87owc.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-webgl-DID54v0P.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Csp3KsKk.css">
+  <meta name="flight-pack" content="./assets/valley-daabbae2f679.bin" data-size="5177428">
+   <script>if(window.DecompressionStream && document.documentElement.dataset.device === 'mobile'){
+     const link=document.createElement('link');link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href='./assets/valley-daabbae2f679.bin';document.head.append(link)
+   }</script></head>
   <body>
+    <section id="boarding" aria-label="飞行准备">
+      <svg class="valley" viewBox="0 0 900 480" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <path
+            id="karst"
+            d="M0 321Q48 293 62 208C73 142 83 153 91 122Q124 39 157 151L173 198Q183 225 217 210C246 185 229 79 279 73Q315 63 324 146L341 228Q349 252 364 212Q388 106 424 160L475 285Q500 301 527 322Z"
+          />
+          <linearGradient id="river" x2="0" y2="1">
+            <stop stop-color="#ffedc0" />
+            <stop offset="1" stop-color="#79b7b2" />
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="#386462" stroke-width="1.7" stroke-linecap="round" opacity=".78">
+          <path d="M364 106q9 -2 15 5q1 -7 12 -10M397 91q6 0 10 4q2 -6 8 -7M335 96q6 0 9 3q3 -5 7 -6" />
+        </g>
+        <path
+          fill="#fff9dd"
+          opacity=".7"
+          d="M495 167h59q10 -7 25 -5q21 -12 38 3q14 -2 18 2h51q-66 7 -191 0M143 137h79q24 -15 48 -2h18l30 4z"
+        />
+        <use href="#karst" transform="translate(209 118) scale(.95 .59)" fill="#a7c8bd" />
+        <use href="#karst" transform="translate(950 37) scale(-1.13 .88)" fill="#80afa7" />
+        <use href="#karst" transform="translate(-67 20) scale(1 1)" fill="#619b96" />
+        <path fill="url(#river)" d="M0 307Q480 296 900 311V480H0Z" />
+        <path
+          fill="#fff5d6"
+          opacity=".75"
+          d="M463 312h140l-54 3 90 2-133 2 40-4ZM318 343h143l-38 3h-112ZM497 374h156l-82 3zM370 406h138l-113 3Z"
+        />
+        <use href="#karst" transform="translate(1032 65) scale(-1.04 .91)" fill="#407c78" />
+        <path fill="#407c78" d="M490 356Q688 345 900 343V480H620Q553 453 666 430T631 383Q720 368 490 356" />
+        <use href="#karst" transform="translate(-220 -60) scale(1.11 1.35)" fill="#316966" />
+        <path fill="#316966" d="M0 350Q120 341 364 373Q183 389 363 413T447 480H0Z" />
+        <g transform="translate(415 370)">
+          <path fill="#fff2cb" opacity=".7" d="M-38 8h94l-51 3-33 -1z" />
+          <path fill="#2d5858" d="M-21 0Q0 5 26 0L18 6H-12Z" />
+          <path fill="#b55430" d="M4 -32L4 -1H-13Q-4 -14 4 -32Z" />
+          <path fill="#fff6d8" d="M6 -28L7 0H19Q12 -12 6 -28Z" />
+          <path fill="#2d5858" d="M4 -35H5.6V3H4Z" />
+        </g>
+        <path fill="#224f50" d="M0 385Q122 421 322 481H0ZM900 394Q808 444 706 481H900Z" />
+      </svg>
+      <div class="departure">
+        <div class="kicker">GUILIN　·　LI RIVER</div>
+        <div class="title">云上漫游</div>
+        <div
+          id="route"
+          role="progressbar"
+          aria-label="场景加载进度"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="distance">
+            <svg viewBox="0 0 42 29" aria-hidden="true">
+              <path fill="#c36439" d="M1 9L41 1 20 27 15 15Z" />
+              <path fill="#fff4cf" d="M4 9L41 1 15 14Z" />
+              <path fill="#86462e" d="M15 14L41 1 19 17 15 24Z" />
+            </svg>
+          </div>
+        </div>
+        <div class="caption"><span id="phase">准备启航</span><span id="percent">0%</span></div>
+        <button id="retry" hidden>重新加载</button>
+      </div>
+    </section>
     <canvas tabindex="0" aria-label="飞行场景"></canvas>
     <header>
       <div class="mark">〰</div>
@@ -69,8 +148,8 @@
       <button id="reset">返回起飞点</button>
       <details>
         <summary>操作说明</summary>
-        拖动画面环视，轻点恢复界面。左侧摇杆控制方向和俯仰，右侧调节油门。
-        <p>
+        <p class="touch-help">左手摇杆控制方向和俯仰，右手调节油门。拖动画面环视，轻点恢复界面。</p>
+        <p class="key-help">
           W / S 俯仰 · A / D 转向 · Shift / Ctrl 油门 · 右键环视 · R 复位 · M 航图 · V 座舱 · H 隐藏界面
         </p>
       </details>
@@ -82,7 +161,7 @@
       <button id="map-close" aria-label="关闭航图">关闭</button>
       <h2>漓江航图</h2>
       <div class="chart">
-        <img src="./landscape/flight-chart.webp" alt="桂林至阳朔的漓江峰林与沿岸景点" /><span
+        <img loading="lazy" src="./landscape/flight-chart.webp" alt="桂林至阳朔的漓江峰林与沿岸景点" /><span
           id="map-ship"
           aria-label="当前位置"
           >▲</span
@@ -117,6 +196,20 @@
       <b>H</b> 隐藏界面
     </nav>
     <div id="notice" role="status"></div>
-    <output id="status">装载飞船中…</output>
+    <output id="status"></output>
+    <script>
+      window.addEventListener(
+        'error',
+        function (event) {
+          if (event.target instanceof HTMLScriptElement && document.getElementById('boarding')) {
+            document.getElementById('phase').textContent = '飞行程序加载失败，请检查网络';
+            const retry = document.getElementById('retry');
+            retry.hidden = false;
+            retry.onclick = () => location.reload();
+          }
+        },
+        true,
+      );
+    </script>
   </body>
 </html>
